@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С днём рождения, Альбина 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff8fb8;--pink-l:#ffd3e4;--lav:#d8c8ff;--white:#fff;--ink:#8a3b62}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;background:#fff;transition:background 1.4s}
+body.dark{background:#000}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hidden{display:none!important}
+h1{color:var(--ink);font-size:clamp(30px,8vw,52px);margin:0 0 28px;font-weight:800}
+.btns{display:flex;gap:22px;align-items:center;justify-content:center}
+.btn{border:0;border-radius:999px;background:linear-gradient(180deg,#ffa9c9,var(--pink));color:#fff;font:800 22px Nunito,sans-serif;padding:14px 36px;cursor:pointer;box-shadow:0 6px 18px rgba(255,143,184,.45)}
+#yes{transform:scale(var(--s,1));transition:transform .4s cubic-bezier(.3,1.6,.5,1);position:relative;z-index:2}
+#yes.glow{box-shadow:0 0 22px 8px rgba(255,214,90,.8),0 0 60px 20px rgba(255,160,200,.7);animation:shake .12s infinite alternate,pulse 1s infinite alternate}
+@keyframes shake{from{translate:-3px 1px;rotate:-2deg}to{translate:3px -1px;rotate:2deg}}
+@keyframes pulse{to{filter:brightness(1.15)}}
+#no{transition:left .45s ease,top .45s ease}
+#no.run{position:fixed;z-index:3}
+.star{position:fixed;color:#ffd84a;pointer-events:none;z-index:4;text-shadow:0 0 8px #ffe98a;animation:rise 1.4s forwards}
+@keyframes rise{to{transform:translateY(-90px) rotate(200deg) scale(.3);opacity:0}}
+#count{color:#fff;font-size:min(48vw,260px);font-weight:800;line-height:1}
+#wish{color:var(--pink);font:600 clamp(26px,7vw,40px) 'Dancing Script',cursive;margin:14px 0 0;min-height:1.4em;text-shadow:0 0 14px rgba(255,143,184,.6)}
+#cakeWrap{position:relative;width:min(80vw,340px);transition:opacity 1s,transform 1s}
+#cakeWrap.glowy svg{filter:drop-shadow(0 0 26px rgba(255,200,80,.75))}
+.flame{transform-origin:50% 100%;animation:flick .25s infinite alternate}
+.flame.out{animation:none;opacity:0;transition:opacity .5s}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.1) rotate(3deg)}}
+.smoke{opacity:0}
+.out~.smoke,.smokeon .smoke{animation:smoke 2s forwards}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+#party{position:fixed;inset:0;background:linear-gradient(160deg,#fff,#ffe3ef 55%,#eadfff)}
+#rows{position:absolute;inset:0;display:flex;gap:8px;padding:0 8px;overflow:hidden;opacity:0;transition:opacity 1.6s}
+#rows.on{opacity:1}
+.col{flex:1;display:flex;flex-direction:column}
+.col.mid{flex:1.3}
+.track{display:flex;flex-direction:column;gap:8px;will-change:transform}
+.track img{width:100%;display:block;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 14px rgba(190,120,170,.35)}
+.down .track{animation:down 55s linear infinite}
+.up .track{animation:up 48s linear infinite}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+#veil{position:absolute;inset:0;background:linear-gradient(rgba(255,235,244,.55),rgba(255,235,244,0) 30%,rgba(255,235,244,0) 70%,rgba(234,223,255,.5));pointer-events:none}
+#title{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:12px;right:12px;text-align:center;color:var(--ink);font:600 clamp(24px,6.5vw,38px) 'Dancing Script',cursive;background:rgba(255,255,255,.82);border-radius:22px;padding:10px 14px;box-shadow:0 6px 20px rgba(190,120,170,.3);opacity:0;transition:opacity 1.2s 1s}
+#title.on{opacity:1}
+#letter{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(88vw,420px);max-height:90px;overflow:hidden;background:#fff;border:3px solid var(--pink-l);border-radius:20px;padding:0;color:var(--ink);box-shadow:0 12px 40px rgba(160,90,150,.4);transition:max-height .9s ease;opacity:0;cursor:pointer;text-align:left}
+#letter.on{opacity:1}
+#letter .tap{display:flex;align-items:center;justify-content:center;gap:10px;height:84px;font:800 24px Nunito,sans-serif;color:var(--pink);animation:wob .5s infinite}
+@keyframes wob{0%,100%{rotate:0deg;translate:0 0}25%{rotate:-4deg;translate:-3px 0}75%{rotate:4deg;translate:3px 0}}
+#letter.s1{max-height:34vh}#letter.s2{max-height:58vh}#letter.s3{max-height:80vh;overflow:auto;cursor:default}
+#letter.s1 .tap,#letter.s2 .tap,#letter.s3 .tap{display:none}
+.body{padding:20px 22px 24px;font-size:clamp(15px,4.3vw,18px);line-height:1.55;background:linear-gradient(180deg,#fff,#fff6fa)}
+.body b{display:block;font:600 clamp(24px,7vw,32px) 'Dancing Script',cursive;color:var(--pink);margin-bottom:8px}
+.body p{margin:0 0 10px}
+#mute{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:9;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){.down .track,.up .track{animation-duration:200s}}
+</style>
+</head>
+<body>
+
+<div class="screen" id="s1">
+  <h1>Are you ready?</h1>
+  <div class="btns"><button class="btn" id="yes">Yes</button><button class="btn" id="no">No</button></div>
+</div>
+
+<div class="screen hidden" id="s2">
+  <div id="count"></div>
+  <div id="cakeWrap" class="hidden">
+    <svg viewBox="0 0 300 300" width="100%">
+      <defs>
+        <pattern id="stripe" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#e5384f"/></pattern>
+        <radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff7c2"/><stop offset=".55" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="262" rx="132" ry="24" fill="#fff"/><ellipse cx="150" cy="258" rx="120" ry="19" fill="#f3e9ff"/>
+      <path d="M62 160v78q0 22 88 22t88-22v-78z" fill="#f7b4cf"/>
+      <ellipse cx="150" cy="160" rx="88" ry="26" fill="#fcd2e3"/>
+      <g fill="#f29cc0" stroke="#fbc3da" stroke-width="2">
+        <circle cx="70" cy="164" r="9"/><circle cx="86" cy="177" r="9"/><circle cx="106" cy="184" r="9"/><circle cx="128" cy="187" r="9"/><circle cx="150" cy="188" r="9"/><circle cx="172" cy="187" r="9"/><circle cx="194" cy="184" r="9"/><circle cx="214" cy="177" r="9"/><circle cx="230" cy="164" r="9"/>
+        <circle cx="76" cy="238" r="9"/><circle cx="98" cy="247" r="9"/><circle cx="124" cy="252" r="9"/><circle cx="150" cy="253" r="9"/><circle cx="176" cy="252" r="9"/><circle cx="202" cy="247" r="9"/><circle cx="224" cy="238" r="9"/>
+      </g>
+      <text x="150" y="222" text-anchor="middle" font-family="'Dancing Script',cursive" font-size="27" font-weight="600" fill="#c99a3b" stroke="#fff3c9" stroke-width=".6">Happy birthday</text>
+      <g fill="#d8c8ff" stroke="#b9a2f5"><path d="M64 160l-22-14 8 24z"/><path d="M64 160l-8-26 20 8z"/><circle cx="64" cy="160" r="5" fill="#ff9ec3"/></g>
+      <g fill="#d8c8ff" stroke="#b9a2f5"><path d="M236 160l22-14-8 24z"/><path d="M236 160l8-26-20 8z"/><circle cx="236" cy="160" r="5" fill="#ff9ec3"/></g>
+      <g id="candles">
+        <rect x="104" y="96" width="12" height="62" rx="3" fill="url(#stripe)" stroke="#f1b9c8"/>
+        <rect x="144" y="86" width="12" height="72" rx="3" fill="url(#stripe)" stroke="#f1b9c8"/>
+        <rect x="184" y="96" width="12" height="62" rx="3" fill="url(#stripe)" stroke="#f1b9c8"/>
+        <path class="flame" d="M110 94c-9-12-4-20 0-28 4 8 9 16 0 28z" fill="url(#fl)"/>
+        <path class="flame" d="M150 84c-9-12-4-20 0-28 4 8 9 16 0 28z" fill="url(#fl)"/>
+        <path class="flame" d="M190 94c-9-12-4-20 0-28 4 8 9 16 0 28z" fill="url(#fl)"/>
+        <g class="smoke" fill="none" stroke="#cfcfcf" stroke-width="3" stroke-linecap="round"><path d="M110 90q-8-10 0-20t0-18"/><path d="M150 80q-8-10 0-20t0-18"/><path d="M190 90q-8-10 0-20t0-18"/></g>
+      </g>
+    </svg>
+  </div>
+  <p id="wish"></p>
+</div>
+
+<div id="party" class="hidden">
+  <div id="rows"></div><div id="veil"></div>
+  <div id="title">С днём рождения тебя, дорогая Альбина! 🎂</div>
+  <div id="letter">
+    <div class="tap">💌 Tap to me</div>
+    <div class="body">
+      <b>С днём рождения, дорогая моя Альбиночка!</b>
+      <p>Моя самая родная, светлая, яркая сестрёнка, солнышко! Поздравляю тебя с днём рождения и желаю тебе всего самого хорошего.</p>
+      <p>Пусть все твои мечты сбудутся, пусть этот день пройдёт для тебя замечательно, а весь следующий год принесёт тебе только удачу и благополучие.</p>
+      <p>Совсем скоро Новый год, и я желаю, чтобы всё, что ты загадаешь, о чём мечтаешь и чего хочешь, пришло к тебе в десятикратном размере, тебе во благо и наилучшим для тебя образом.</p>
+      <p>Люблю тебя ❤️</p>
+    </div>
+  </div>
+</div>
+<button id="mute" class="hidden" aria-label="Звук">🔊</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- Music box: Happy Birthday (no file needed) ---------- */
+let ctx,master,musicOn=false,muted=false,loopTimer;
+const N={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784};
+const tune=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
+['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
+['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+function initAudio(){
+  if(ctx)return;
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
+}
+function ping(f,t,d){
+  [[1,.35],[2,.12],[3,.05]].forEach(([m,v])=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);
+    g.gain.exponentialRampToValueAtTime(.0008,t+d+.9);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d+1);
+  });
+}
+function playOnce(){
+  const beat=.5;let t=ctx.currentTime+.1;
+  tune.forEach(([n,b])=>{ping(N[n],t,b*beat);t+=b*beat});
+  return (t-ctx.currentTime)*1000;
+}
+function startMusic(){
+  if(!ctx||musicOn)return;musicOn=true;
+  (function loop(){const ms=playOnce();loopTimer=setTimeout(loop,ms+1600)})();
+}
+$('mute').onclick=()=>{muted=!muted;master.gain.value=muted?0:.5;$('mute').textContent=muted?'🔇':'🔊'};
+
+/* ---------- Screen 1: Are you ready? ---------- */
+let clicks=0;const yes=$('yes'),no=$('no');
+function runAway(e){
+  e.preventDefault();clicks++;
+  const r=no.getBoundingClientRect();
+  if(!no.classList.contains('run')){no.style.left=r.left+'px';no.style.top=r.top+'px';no.classList.add('run');void no.offsetWidth}
+  const w=innerWidth-r.width-12,h=innerHeight-r.height-12;
+  const spots=[[8,8],[w,8],[8,h],[w,h]];
+  const [x,y]=spots[(clicks-1)%4];
+  no.style.left=x+'px';no.style.top=y+'px';
+  yes.style.setProperty('--s',Math.min(1+clicks*.35,2.4));
+  if(clicks>=1)yes.classList.add('glow');
+  if(clicks>=2)starTimer=starTimer||setInterval(spawnStar,140);
+}
+let starTimer;
+function spawnStar(){
+  const r=yes.getBoundingClientRect(),s=document.createElement('span');
+  s.className='star';s.textContent='★';
+  s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+Math.random()*r.height)+'px';
+  s.style.fontSize=(12+Math.random()*16)+'px';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1400);
+}
+no.addEventListener('pointerdown',runAway);
+no.addEventListener('click',e=>e.preventDefault());
+
+yes.addEventListener('click',async()=>{
+  initAudio();ctx.resume();clearInterval(starTimer);
+  $('s1').classList.add('hidden');$('s2').classList.remove('hidden');document.body.classList.add('dark');
+  await sleep(900);
+  for(const n of [3,2,1]){$('count').textContent=n;await sleep(900)}
+  $('count').textContent='';$('count').classList.add('hidden');
+  $('cakeWrap').classList.remove('hidden');$('cakeWrap').classList.add('glowy');
+  $('wish').textContent='Задувай свечу…';await sleep(1600);
+  $('wish').textContent='Загадай желание и задувай свечу';await sleep(1800);
+  for(const n of [3,2,1]){$('wish').innerHTML='Загадай желание и задувай свечу<br><span style="font:800 56px Nunito;color:#fff">'+n+'</span>';await sleep(1000)}
+  document.querySelectorAll('.flame').forEach(f=>f.classList.add('out'));
+  $('candles').classList.add('smokeon');
+  $('cakeWrap').classList.remove('glowy');$('wish').textContent='';
+  await sleep(1200);
+  document.body.classList.remove('dark');document.body.style.background='#fff';
+  $('s2').style.transition='background 1.4s';$('s2').style.background='linear-gradient(160deg,#fff,#ffe3ef 55%,#eadfff)';
+  $('mute').classList.remove('hidden');startMusic();
+  await sleep(3800);
+  $('cakeWrap').style.opacity=0;$('cakeWrap').style.transform='scale(.8) translateY(-30px)';
+  await sleep(900);
+  startParty();
+});
+
+/* ---------- Party: photo rows + letter ---------- */
+function startParty(){
+  $('s2').classList.add('hidden');$('party').classList.remove('hidden');
+  const files=Array.from({length:20},(_,i)=>`photos/p${String(i+1).padStart(2,'0')}.jpg`);
+  const groups=[[],[],[]];
+  files.forEach((f,i)=>groups[i%3].push(f));
+  const rows=$('rows');
+  groups.forEach((g,i)=>{
+    const col=document.createElement('div');col.className='col '+(i===1?'mid up':'down');
+    const tr=document.createElement('div');tr.className='track';
+    [...g,...g].forEach(src=>{const im=new Image();im.src=src;im.alt='';im.decoding='async';tr.appendChild(im)});
+    col.appendChild(tr);rows.appendChild(col);
+  });
+  requestAnimationFrame(()=>rows.classList.add('on'));
+  setTimeout(()=>$('title').classList.add('on'),600);
+  setTimeout(()=>$('letter').classList.add('on'),2500);
+}
+let taps=0;const letter=$('letter');
+letter.addEventListener('click',()=>{
+  if(taps>=3)return;taps++;letter.classList.remove('s1','s2','s3');letter.classList.add('s'+taps);
+});
+</script>
+</body>
+</html>
